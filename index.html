@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Redirecting…</title>
+  <!-- To change the QR destination, replace the URL on the next line. -->
+  <meta id="redirect-target" http-equiv="refresh" content="0; url=https://www.youtube.com/watch?v=dQw4w9WgXcQ">
   <script>
-    // Change the URL between the quotation marks to update the QR destination.
-    const destination = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
-    if (destination) window.location.replace(destination);
+    const target = document.getElementById("redirect-target").content.replace(/^0;\s*url=/i, "");
+    if (/^https?:\/\//i.test(target)) window.location.replace(target);
   </script>
   <style>
     body { font-family: system-ui, sans-serif; min-height: 100vh; display: grid; place-items: center; margin: 0; background: #f5f4ef; color: #242424; text-align: center; }
@@ -21,7 +22,6 @@
   <main>
     <h1>Redirecting…</h1>
     <p>Please wait.</p>
-    <noscript><p>JavaScript is required to open this link.</p></noscript>
   </main>
 </body>
 </html>
